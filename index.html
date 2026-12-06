@@ -186,6 +186,7 @@ ul.plain li{margin-bottom:.35rem}
   <dt>Approach</dt><dd>I trained a deep learning model that reads the photos, separates invoices from sales receipts and extracts the value and description of each one. Its output went straight into the finance entries and fed the forecast.</dd>
   <dt>Result</dt><dd>1,000 invoices processed in about ten minutes instead of a week, so the team spent its time on the analysis rather than on data entry (Figure 1).</dd>
   <dt>Stack</dt><dd>Python, deep learning (computer vision), Excel output.</dd>
+  <dt>Code</dt><dd><a href="https://github.com/fepaziani/invoice-photo-extraction">invoice-photo-extraction</a>, an open rebuild on synthetic photos: a CNN for the document type, page flattening with OpenCV and Tesseract OCR. On 300 unseen photos it gets the type right every time and the total right to the cent 97% of the time.</dd>
 </dl>
 <p>On the same team I also worked on NLP, web scraping and dispute analytics.<sup><a href="#fn2" id="r2">2</a></sup></p>
 
@@ -196,6 +197,7 @@ ul.plain li{margin-bottom:.35rem}
   <dt>Approach</dt><dd>A nine-step LLM pipeline: configuration, discovery, list validation, public APIs, web collection, automatic validation, normalisation, human review and output. Attributes come from a two-layer catalogue, one generic and one per sector, so only the configuration and the sector layer change between clients. Every fact carries its source, so the comparative view can be audited.</dd>
   <dt>Result</dt><dd>The market research now takes about a week instead of a quarter. The agent is in use and built to be reused across clients.</dd>
   <dt>Stack</dt><dd>Claude API, Python, Databricks, Excel output.</dd>
+  <dt>Code</dt><dd><a href="https://github.com/fepaziani/competitor-mapping-agent">competitor-mapping-agent</a>, an open rebuild with an offline demo on fictional repair shops, where the checks catch an invented fact, a wrong value and an unconfirmed conversion.</dd>
 </dl>
 
 <h3 id="p3"><span class="n">3.3</span>Finance reporting pipeline with a chatbot</h3>
@@ -205,6 +207,7 @@ ul.plain li{margin-bottom:.35rem}
   <dt>Approach</dt><dd>I unified and normalised the spreadsheets into one dataset with budget versus actual by directorate, cost centre and supplier, and built a Looker Studio dashboard fed by Google Apps Script that updates itself. On top of the cleaned data I added a chatbot that answers questions and builds analyses for the finance team.</dd>
   <dt>Result</dt><dd>The report now comes out in about a day instead of a month.</dd>
   <dt>Stack</dt><dd>Google Sheets, Google Apps Script, Looker Studio, chatbot.</dd>
+  <dt>Code</dt><dd><a href="https://github.com/fepaziani/finance-reporting-chatbot">finance-reporting-chatbot</a>, an open rebuild in Python on synthetic files: ETL with reconciled totals, the budget-versus-actual report, and a Claude chatbot that answers only through guarded, read-only SQL.</dd>
 </dl>
 
 <h3 id="p4"><span class="n">3.4</span>Receivables segmentation and collections</h3>
@@ -244,13 +247,16 @@ ul.plain li{margin-bottom:.35rem}
 </dl>
 
 <h3 id="p8"><span class="n">3.8</span>Public code</h3>
-<p>Smaller tools from my disputes and data work. Any data in these repositories is synthetic or public.</p>
+<p>Open rebuilds of three client projects, written from scratch, plus smaller tools from my disputes and data work. Any data in these repositories is synthetic, fictional or public.</p>
 <figure>
   <figcaption><b>Table 2.</b> Public repositories</figcaption>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Repository</th><th>What it does</th><th>Stack</th></tr></thead>
     <tbody>
+      <tr><td><a href="https://github.com/fepaziani/competitor-mapping-agent">competitor-mapping-agent</a></td><td>LLM agent that maps competitors in unmapped markets; every fact needs a source URL and a verbatim quote that the checks confirm</td><td>Claude API, Python</td></tr>
+      <tr><td><a href="https://github.com/fepaziani/invoice-photo-extraction">invoice-photo-extraction</a></td><td>Reads bad phone photos of invoices and card slips: document type, page flattening, total and description</td><td>Keras, OpenCV, Tesseract</td></tr>
+      <tr><td><a href="https://github.com/fepaziani/finance-reporting-chatbot">finance-reporting-chatbot</a></td><td>ETL from three messy budget files, budget-versus-actual report and a text-to-SQL chatbot</td><td>DuckDB, Claude API</td></tr>
       <tr><td><a href="https://github.com/fepaziani/ML.Data">ML.Data</a></td><td>Trains a named-entity recognition model that pulls the description and the reference out of messy invoice lines and writes them back to Excel</td><td>spaCy, pandas</td></tr>
       <tr><td><a href="https://github.com/fepaziani/text.similarity">text.similarity</a></td><td>Groups Portuguese documents by meaning: document vectors, Ward hierarchical clustering, number of groups chosen by silhouette score, dendrogram</td><td>spaCy, SciPy</td></tr>
       <tr><td><a href="https://github.com/fepaziani/CNPJ.API">CNPJ.API</a></td><td>API that fills a spreadsheet of Brazilian company IDs (CNPJ) with public registry data, validating check digits, caching and respecting the source's rate limit</td><td>FastAPI, pandas</td></tr>

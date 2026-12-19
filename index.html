@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felipe Paziani</title>
+<title>Felipe Paziani | Applied AI, finance and pricing</title>
 <meta name="description" content="Felipe Paziani, economist building data and AI tools. Business Consultant at Peers Consulting + Technology, São Paulo. Deep learning, LLM agents, ETL and consulting projects.">
 <meta property="og:title" content="Felipe Paziani, data and AI">
-<meta property="og:description" content="Turning messy data into decisions: evidence from seven projects.">
+<meta property="og:description" content="Forecasting, cloud costs and real estate pricing, with three open projects and seven consulting cases..">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,36 +108,67 @@ ul.plain li{margin-bottom:.35rem}
 .theme-toggle{position:fixed; top:.9rem; right:1rem; font:inherit; font-size:.85rem; color:var(--muted); background:var(--paper); border:1px solid var(--rule); border-radius:4px; padding:.25rem .6rem; cursor:pointer}
 .theme-toggle:hover{color:var(--ink)}
 @media print{.theme-toggle{display:none} .grow{animation:none}}
+
+.paper{max-width:49rem;padding-top:3.5rem}
+.front h1{font-size:clamp(2.7rem,7vw,4.3rem);letter-spacing:-.045em;margin:.55rem 0}
+.front p{font-size:clamp(1.2rem,3vw,1.48rem);line-height:1.38;max-width:40rem}
+.label,.tech,.view,.front nav,.front .byline,.theme-toggle{font:500 .87rem/1.55 system-ui,sans-serif}
+.label{font-weight:650;color:var(--link);text-transform:uppercase;font-size:.72rem;letter-spacing:.09em}
+.front .byline,.tech{color:var(--muted)}
+.front nav{display:flex;gap:.7rem 1.5rem;flex-wrap:wrap;margin:1.3rem 0 2.5rem}
+#abs{font-size:1.5rem;margin:0;padding-bottom:.4rem;border-bottom:2px solid var(--ink)}
+.study{display:grid;grid-template-columns:10.5rem 1fr;gap:.8rem;padding:1.35rem 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.study .label{padding-top:.42rem}
+.study h3{margin:0 0 .45rem;font-size:1.35rem;line-height:1.3}
+.study h3 a{color:var(--ink);text-decoration:none}
+.study h3 a:hover{text-decoration:underline;color:var(--link)}
+.study p{font-size:1.03rem;line-height:1.48;margin:0 0 .55rem}
+.study .question{font-style:italic;margin-bottom:.28rem;color:var(--link)}
+.view{display:inline-block;margin-top:.55rem}
+.theme-toggle{position:absolute}
+@media(max-width:660px){.study{grid-template-columns:1fr;gap:.4rem}.paper{padding-top:4.15rem}.study .label{padding:0}.front nav{gap:.5rem 1rem}.front p{margin-bottom:.7rem}}
 </style>
 </head>
 <body>
 <button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark mode</button>
 <main class="paper">
 
-<header class="titleblock">
-  <p class="series">Portfolio working paper, revised December 2026</p>
-  <h1>Turning messy data into decisions: evidence from seven projects</h1>
-  <p class="author">Felipe Paziani</p>
-  <p class="affil">Business Consultant, Peers Consulting + Technology<br>BSc Economics, UNICAMP (2026)</p>
-  <p class="date">São Paulo, Brazil</p>
-  <p class="contact"><a href="https://www.linkedin.com/in/fepaziani/">LinkedIn</a><a href="https://github.com/fepaziani">GitHub</a></p>
+<header class="front">
+<div class="label">Applied AI &amp; analytics &nbsp; / &nbsp; São Paulo, Brazil</div>
+<h1>Felipe Paziani</h1>
+<p>I’m an economist building tools to forecast demand, investigate cloud costs and compare prices across markets.</p>
+<p class="byline">Business Consultant at Peers Consulting + Technology · Previously at Alvarez &amp; Marsal · Economics at UNICAMP</p>
+<nav aria-label="Portfolio"><a href="#results">Consulting cases</a><a href="#experience">Experience</a><a href="https://github.com/fepaziani">GitHub</a><a href="https://www.linkedin.com/in/fepaziani/">LinkedIn</a></nav>
 </header>
-
-<section class="abstract" aria-labelledby="abs">
-  <h2 id="abs">Abstract</h2>
-  <p>I am an economist who builds data and AI tools. Over four years in consulting, at a junior enterprise, Alvarez &amp; Marsal and Peers Consulting + Technology, I have built deep learning models, LLM agents and automated reporting for large Brazilian companies. This paper presents seven of those projects in a common format: setting, approach, result. A deep learning model cut the review of 1,000 invoice photos from about a week to ten minutes. An LLM agent cut competitor research in an unmapped market from a quarter to a week. A finance pipeline with a chatbot on top cut a monthly report from about a month to a day. The expensive part of most business problems is not the model but the messy input, and structuring it well pays off quickly.</p>
-  <p class="keywords"><b>Keywords:</b> Python, SQL, Databricks, deep learning, LLM agents, document extraction, ETL, business consulting.</p>
-  <p class="keywords"><b>JEL codes:</b> C45 (neural networks), C55 (large data sets), D40 (pricing), L84 (personal and business services), M21 (business economics).</p>
+<section id="selected" aria-labelledby="abs">
+<h2 id="abs">Selected projects</h2>
+<article class="study">
+<div class="label">01 &nbsp; / &nbsp; Forecasting</div>
+<div><h3><a href="https://github.com/fepaziani/predictive-cloud-intelligence">Predictive Cloud Intelligence</a></h3>
+<p class="question">Can we use less capacity without increasing overloads?</p><p>In a three-day Azure Functions simulation, forecasting cut capacity by <b>2.59%</b> versus a reactive policy. Overloads fell from 23 to 22 windows out of 864.</p>
+<div class="tech">PyTorch · XGBoost · MLflow · FastAPI</div>
+<a class="view" href="https://github.com/fepaziani/predictive-cloud-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></article>
+<article class="study">
+<div class="label">02 &nbsp; / &nbsp; Cloud finance</div>
+<div><h3><a href="https://github.com/fepaziani/finops-intelligence">FinOps Intelligence</a></h3>
+<p class="question">Which cloud costs need an owner?</p><p>Across 5.49 million FOCUS sample records, I found <b>$49,129</b> in untagged usage. The dashboard helps reviewers assign costs and investigate unusual charges.</p>
+<div class="tech">PostgreSQL · dbt · Isolation Forest · MCP</div>
+<a class="view" href="https://github.com/fepaziani/finops-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></article>
+<article class="study">
+<div class="label">03 &nbsp; / &nbsp; Pricing</div>
+<div><h3><a href="https://github.com/fepaziani/geospatial-pricing-intelligence">Geospatial Pricing Intelligence</a></h3>
+<p class="question">Does location improve a home valuation?</p><p>Location reduced mean absolute error by <b>R$54,826</b> on later São Paulo sales declarations but increased it by R$16,996 in unseen districts. I kept individual sale estimates disabled.</p>
+<div class="tech">Python · Spatial validation · Streamlit</div>
+<a class="view" href="https://github.com/fepaziani/geospatial-pricing-intelligence/blob/main/docs/tour/airbnb.png">Airbnb dashboard preview</a></div></article>
 </section>
-
-<h2 class="sec" id="intro"><span class="n">1</span>Introduction</h2>
+<h2 class="sec" id="intro"><span class="n">1</span>How I got into data</h2>
 <p>I came to data through economics, not computer science. When I joined the Disputes &amp; Investigations practice at Alvarez &amp; Marsal I did not know Python. I asked the strongest analysts on the data team what to study, completed about 200 hours of coursework in two months, and was staffed on a data project shortly after. Since then most of my work has sat where a business question meets data nobody has cleaned yet.</p>
 <p>Today I am a Business Consultant at Peers Consulting + Technology, working mainly for clients in insurance, retail and education, and most of what I deliver is a data or AI tool. I graduated in Economics from UNICAMP in 2026 with a thesis in econometrics.</p>
 <p>I am looking for data and applied AI roles, in Brazil or abroad.</p>
 
-<h2 class="sec" id="results"><span class="n">2</span>Summary of results</h2>
+<h2 class="sec" id="results"><span class="n">2</span>Consulting results</h2>
 <figure>
-  <figcaption><b>Table 1.</b> Projects at a glance</figcaption>
+  <figcaption><b>Table 1.</b> Seven consulting engagements</figcaption>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Project</th><th>Setting</th><th>Method</th><th>Outcome</th></tr></thead>
@@ -177,7 +208,7 @@ ul.plain li{margin-bottom:.35rem}
   <p class="notes">Notes: the manual figure assumes one consultant working a 40-hour week (≈ 2,400 minutes), the observed pace before automation. The ratio is roughly 240 to 1.</p>
 </figure>
 
-<h2 class="sec" id="projects"><span class="n">3</span>Projects</h2>
+<h2 class="sec" id="projects"><span class="n">3</span>Consulting cases</h2>
 
 <h3 id="p1"><span class="n">3.1</span>Invoice extraction with deep learning</h3>
 <p class="lede">Alvarez &amp; Marsal, Disputes &amp; Investigations, 2024–2025</p>
@@ -247,14 +278,17 @@ ul.plain li{margin-bottom:.35rem}
 </dl>
 
 <h3 id="p8"><span class="n">3.8</span>Public code</h3>
-<p>Open rebuilds of three client projects, written from scratch, plus smaller tools from my disputes and data work. Any data in these repositories is synthetic, fictional or public.</p>
+<p><a href="#selected">Three independent projects</a>, open rebuilds of three client projects, written from scratch, plus smaller tools from my disputes and data work. Any data in these repositories is synthetic, fictional or public.</p>
 <figure>
   <figcaption><b>Table 2.</b> Public repositories</figcaption>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Repository</th><th>What it does</th><th>Stack</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/fepaziani/competitor-mapping-agent">competitor-mapping-agent</a></td><td>LLM agent that maps competitors in unmapped markets; every fact needs a source URL and a verbatim quote that the checks confirm</td><td>Claude API, Python</td></tr>
+      <tr><td><a href="https://github.com/fepaziani/predictive-cloud-intelligence">Predictive Cloud Intelligence</a></td><td>Can we use less capacity without more overloads?</td><td>PyTorch · XGBoost · MLflow · FastAPI</td></tr>
+<tr><td><a href="https://github.com/fepaziani/finops-intelligence">FinOps Intelligence</a></td><td>Which cloud costs need an owner?</td><td>PostgreSQL · dbt · Isolation Forest · MCP</td></tr>
+<tr><td><a href="https://github.com/fepaziani/geospatial-pricing-intelligence">Geospatial Pricing Intelligence</a></td><td>Does location improve a home valuation?</td><td>Python · Spatial validation · Streamlit</td></tr>
+<tr><td><a href="https://github.com/fepaziani/competitor-mapping-agent">competitor-mapping-agent</a></td><td>LLM agent that maps competitors in unmapped markets; every fact needs a source URL and a verbatim quote that the checks confirm</td><td>Claude API, Python</td></tr>
       <tr><td><a href="https://github.com/fepaziani/invoice-photo-extraction">invoice-photo-extraction</a></td><td>Reads bad phone photos of invoices and card slips: document type, page flattening, total and description</td><td>Keras, OpenCV, Tesseract</td></tr>
       <tr><td><a href="https://github.com/fepaziani/finance-reporting-chatbot">finance-reporting-chatbot</a></td><td>ETL from three messy budget files, budget-versus-actual report and a text-to-SQL chatbot</td><td>DuckDB, Claude API</td></tr>
       <tr><td><a href="https://github.com/fepaziani/ML.Data">ML.Data</a></td><td>Trains a named-entity recognition model that pulls the description and the reference out of messy invoice lines and writes them back to Excel</td><td>spaCy, pandas</td></tr>
@@ -302,7 +336,7 @@ ul.plain li{margin-bottom:.35rem}
     <tbody>
       <tr><td>Programming and data</td><td>Python (pandas, NumPy, scikit-learn, spaCy, Selenium), SQL, ETL, Google Apps Script</td></tr>
       <tr><td>Big data</td><td>Databricks</td></tr>
-      <tr><td>AI and automation</td><td>Deep learning, NLP, document extraction, LLM agents and automation with Claude (API and Claude Code), web scraping</td></tr>
+      <tr><td>AI and automation</td><td>PyTorch, XGBoost, MLflow, MCP, NLP, document extraction, LLM agents and automation with Claude (API and Claude Code), web scraping</td></tr>
       <tr><td>BI and communication</td><td>Looker Studio, Power BI (DAX), Tableau, Excel (VBA), PowerPoint</td></tr>
       <tr><td>Quantitative methods</td><td>Econometrics, statistics, pricing and market analysis</td></tr>
       <tr><td>Languages</td><td>Portuguese (native), English (C2), Spanish (B1), French (A2)</td></tr>
@@ -318,7 +352,7 @@ ul.plain li{margin-bottom:.35rem}
   </ol>
 </section>
 
-<p class="colophon">Set in Source Serif 4. Last updated December 2026.</p>
+<p class="colophon"><a href="#selected">Back to selected projects ↑</a> · Last updated December 2026.</p>
 </main>
 <script>
 (function(){

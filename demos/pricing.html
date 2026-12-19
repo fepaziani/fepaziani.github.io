@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>São Paulo · Geospatial Pricing Intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#182f35;background:#f6f6f1;font-variant-numeric:tabular-nums}
+main{max-width:1080px;width:92%;margin:auto}header{padding:32px 0 22px}header b,label,small,footer{font-size:13px;color:#506365}header b{letter-spacing:1.5px;text-transform:uppercase;color:#15665d}h1,h2,p{margin:0}h1{font:500 clamp(30px,5vw,48px)/1.22 Georgia,serif;letter-spacing:-1.4px;margin:6px 0}h2{font-size:19px;letter-spacing:-.45px;margin-bottom:10px}p{color:#445b60}nav,.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}nav{border-bottom:1px solid #ccd6d0;gap:20px}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:10px 0;border-bottom:3px solid transparent}button[aria-pressed=true]{border-color:#0b705f;color:#075d50;font-weight:700}select{display:block;font-size:15px;border:1px solid #ccd6d0;border-radius:8px;background:white;padding:10px;max-width:100%;margin-top:5px;color:#182f35}label{min-width:0}.filters{margin:22px 0}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+article,aside,.note{border-radius:16px;padding:25px;min-width:0}article{border:1px solid #dae0dc;background:white}aside{background:#104940;color:white}aside p,aside small{color:#d1ebe1}aside strong{font-size:clamp(26px,3vw,36px);display:block;margin:6px 0;letter-spacing:-1px}aside hr{border:0;border-bottom:1px solid #45726d;margin:20px 0}
+.bar{margin:15px 0}.bar>div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}.bar i{display:block;background:#e6efed;margin:5px 0;border-radius:3px}.bar em{display:block;height:11px;border-radius:3px;background:#70a99c}.bar.sel em{background:#10665b}.bar.sel b{color:#005b50}.note{background:#eceee6}footer{padding:18px 0 34px;line-height:1.8}a{color:#075c50}#summary{font-size:14px}#summary b{color:#183a39}button:hover{text-decoration:underline}
+@media(max-width:730px){.grid{grid-template-columns:1fr}nav{gap:12px;font-size:14px}article,aside,.note{padding:17px}.filters{margin:14px 0}header{padding:20px 0 12px}.bar{margin:12px 0}label,select{max-width:100%}}
+.demoNav{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font:500 13px/1.55 system-ui,sans-serif;padding:12px 3.5%;color:#243c54;background:#fff;border-bottom:1px solid #d2dae3}.demoNav a,.demoNav summary{color:#15577a;font-weight:600;text-decoration:none;cursor:pointer}.demoNav a:hover,.demoNav summary:hover{text-decoration:underline}.demoNav details{margin:0;flex:1}.demoNav details div{margin-top:8px;font-weight:400;max-width:660px}.demoNav summary{margin:0;white-space:nowrap}.demoNav a:last-child{margin-left:auto}@media(max-width:430px){.demoNav{gap:9px;font-size:12px;padding:10px}}@media print{.demoNav{display:none}}</style><div class="demoNav"><a href="/#selected" lang="en">← Felipe Paziani</a><details><summary lang="en">Quick guide</summary><div lang="en">Switch between advertised nightly rates and declared property sales in São Paulo. Compare districts for the same guest capacity or inspect how location affects forecast error. Only published aggregates are shown.</div></details><a href="https://github.com/fepaziani/geospatial-pricing-intelligence">GitHub</a></div>
+<main><header><b>Geospatial Pricing Intelligence</b><h1>Quanto muda o preço em São Paulo?</h1><p>Explore recortes publicados de anúncios de hospedagem e declarações de venda de imóveis.</p></header>
+<nav aria-label="Análise"><button>Airbnb</button><button>Vendas · ITBI</button><button>Validação</button></nav>
+<div id="filters" class="filters"></div>
+<div class="grid" aria-live="polite"><article id="bars"></article><aside id="result"></aside></div>
+<div class="note" id="summary"></div>
+<footer><div id="source"></div><a href="https://github.com/fepaziani/geospatial-pricing-intelligence/blob/main/docs/tour/README.md">Fontes e permissões</a> · Comparações descritivas. A versão pública usa apenas estatísticas agregadas.</footer></main>
+<script>
+const $=id=>document.getElementById(id),money=(v,d=2)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d,maximumFractionDigits:d}),n=v=>v.toLocaleString('pt-BR');
+const districts=['Itaim Bibi','República','Moema','Tatuapé'];
+const homes=[
+['Imóvel inteiro · 2 hóspedes',[[440,2360],[287,2113],[380,1631],[368,333]]],
+['Imóvel inteiro · 3 hóspedes',[[447.6,720],[295,635],[409,431],[415,63]]],
+['Imóvel inteiro · 4 hóspedes',[[529.225,948],[302.5,535],[444.5,570],[449,53]]],
+['Quarto privativo · 2 hóspedes',[[240,213],[183.2,126],[329.5,68],[328,29]]]];
+const repo='https://github.com/fepaziani/geospatial-pricing-intelligence/';
+const modes=document.querySelectorAll('nav button');
+let mode=0;
+function sel(id,label,opts,selected=0){
+ const l=document.createElement('label');l.textContent=label;
+ const a=document.createElement('select');a.id=id;opts.forEach((s,i)=>a.add(new Option(s,i)));a.selectedIndex=selected;l.append(a);$('filters').append(l);a.onchange=render;
+}
+function openMode(m){
+ mode=m;modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===m));$('filters').replaceChildren();
+ if(m===0){sel('type','Acomodação',homes.map(x=>x[0]));sel('zone','Distrito',districts);sel('base','Comparar com',districts,1)}
+ if(m===1)sel('metric','Indicador',['Mediana declarada','Declarações pagas','Imóveis distintos']);
+ if(m===2)sel('split','Teste de generalização',['Vendas posteriores','Distritos fora do treino']);
+ render()
+}
+function chart(title,labels,values,extras,focus,format){
+ const max=Math.max(...values);
+ $('bars').innerHTML='<h2>'+title+'</h2>'+labels.map((l,i)=>'<div class="bar '+(i===focus?'sel':'')+'"><div><span>'+l+'</span><b>'+format(values[i])+'</b></div><i><em style="width:'+values[i]/max*100+'%"></em></i><small>'+extras[i]+'</small></div>').join('')
+}
+function render(){
+ if(mode===0){
+ const i=+$('zone').value;
+ if(i===+$('base').value)$('base').value=(i+1)%4;
+ [...$('base').options].forEach((o,j)=>o.disabled=j===i);
+ const j=+$('base').value,d=homes[+$('type').value][1],v=d.map(a=>a[0]),delta=v[i]-v[j];
+ chart('Mediana da diária anunciada',districts,v,d.map(a=>n(a[1])+' anúncios com preço'),i,x=>money(x));
+ $('result').innerHTML='<small>'+districts[i]+' em relação a '+districts[j]+'</small><strong>'+n(+Math.abs(delta/v[j]*100).toFixed(1))+'% '+(delta>0?'acima':'abaixo')+'</strong><p>Diferença de '+money(Math.abs(delta))+' por noite para a mesma categoria e capacidade.</p><hr><small>Mediana municipal · todas as categorias</small><strong>R$ 350,00</strong><p>44.492 anúncios com preço na base completa de 2 de dezembro de 2026.</p>';
+ $('summary').innerHTML='<b>Como comparar</b><br>Os quatro distritos têm pelo menos 20 anúncios com preço em cada recorte exibido. Itaquera e Capão Redondo ficaram abaixo do limite. Localização, qualidade e comodidades podem variar dentro da categoria. A diária anunciada não revela o valor pago.';
+ $('source').innerHTML='Inside Airbnb / Housing Justice Data Lab · São Paulo · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Medianas por distrito e capacidade calculadas a partir da base completa. <a href="'+repo+'blob/main/docs/airbnb-sp/analysis.md">Tabela original</a>';
+ }else if(mode===1){
+ const metric=+$('metric').value,values=[[469000,900000],[213901,8545],[205783,8153]][metric],fmt=metric?n:x=>money(x,0);
+ chart($('metric').selectedOptions[0].text,['São Paulo','Itaim Bibi'],values,['Município completo','Distrito incluído no total municipal'],1,fmt);
+ $('result').innerHTML=metric?'<small>Participação do Itaim Bibi</small><strong>'+n(+(100*values[1]/values[0]).toFixed(2))+'%</strong><p>Do total municipal deste indicador.</p>':'<small>Mediana no Itaim Bibi</small><strong>91,9% acima</strong><p>Diferença de R$ 431.000 em relação à mediana municipal.</p>';
+ $('result').innerHTML+='<hr><small>Itaim Bibi · mediana por m² construído</small><strong>R$ 8.247,09</strong><p>Área cadastrada no IPTU, incluindo áreas comuns.</p>';
+ $('summary').innerHTML='<b>Janeiro de 2024 a outubro de 2026</b><br>O recorte considera declarações residenciais pagas com localização identificada. Um imóvel pode ter mais de uma venda. Os dois grupos têm composições diferentes. O comparador não avalia imóveis individuais.';
+ $('source').innerHTML='Prefeitura de São Paulo / Secretaria Municipal da Fazenda · <a href="'+repo+'blob/main/docs/tour/README.md#itbi-district-comparison">Resumo publicado do ITBI</a>.';
+ }else{
+ const spatial=+$('split').value,values=spatial?[284300,301296]:[267221,212395],delta=values[1]-values[0];
+ chart('Erro absoluto médio por declaração',['Características do imóvel','Imóvel e localização'],values,['Modelo de referência','Modelo com informação geográfica'],1,x=>money(x,0));
+ $('result').innerHTML='<small>Ao incluir a localização, o erro médio</small><strong>'+(delta>0?'subiu ':'caiu ')+money(Math.abs(delta),0)+'</strong><p>'+(spatial?'213.901 declarações em três grupos de distritos fora do treino.':'41.739 declarações com instrumentos de março a agosto de 2026.')+'</p>';
+ $('summary').innerHTML='<b>Por que o painel não estima vendas individuais?</b><br>A localização ajudou a prever vendas posteriores, mas o erro aumentou nos distritos fora do treino. Por isso a demonstração mantém referências históricas. Quanto menor o erro, melhor.';
+ $('source').innerHTML='Prefeitura de São Paulo / Secretaria Municipal da Fazenda · <a href="'+repo+'#what-the-tests-show">Resultados dos testes ITBI</a>.';
+ }
+}
+modes.forEach((b,i)=>b.onclick=()=>openMode(i));openMode(0)
+</script></html>

@@ -127,6 +127,9 @@ ul.plain li{margin-bottom:.35rem}
 .view{display:inline-block;margin-top:.55rem}
 .theme-toggle{position:absolute}
 @media(max-width:660px){.study{grid-template-columns:1fr;gap:.4rem}.paper{padding-top:4.15rem}.study .label{padding:0}.front nav{gap:.5rem 1rem}.front p{margin-bottom:.7rem}}
+.actions{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-top:.8rem;font:500 .87rem/1.5 system-ui,sans-serif}
+.demo{border-radius:6px;background:var(--link);color:var(--paper);padding:.57rem .9rem;text-decoration:none}
+.demo:hover{text-decoration:underline}.demohelp{font:400 .9rem/1.55 system-ui,sans-serif;margin:1rem 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -142,24 +145,25 @@ ul.plain li{margin-bottom:.35rem}
 </header>
 <section id="selected" aria-labelledby="abs">
 <h2 id="abs">Selected projects</h2>
+<p class="demohelp">Try the dashboards in your browser. Each opens in Portuguese with a quick guide in English.</p>
 <article class="study">
 <div class="label">01 &nbsp; / &nbsp; Forecasting</div>
 <div><h3><a href="https://github.com/fepaziani/predictive-cloud-intelligence">Predictive Cloud Intelligence</a></h3>
 <p class="question">Can we use less capacity without increasing overloads?</p><p>In a three-day Azure Functions simulation, forecasting cut capacity by <b>2.59%</b> versus a reactive policy. Overloads fell from 23 to 22 windows out of 864.</p>
 <div class="tech">PyTorch · XGBoost · MLflow · FastAPI</div>
-<a class="view" href="https://github.com/fepaziani/predictive-cloud-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></article>
+<div class="actions"><a class="demo" href="/demos/cloud.html" aria-label="Open capacity replay demo">Open interactive demo</a><a class="preview" href="https://github.com/fepaziani/predictive-cloud-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></div></article>
 <article class="study">
 <div class="label">02 &nbsp; / &nbsp; Cloud finance</div>
 <div><h3><a href="https://github.com/fepaziani/finops-intelligence">FinOps Intelligence</a></h3>
 <p class="question">Which cloud costs need an owner?</p><p>Across 5.49 million FOCUS sample records, I found <b>$49,129</b> in untagged usage. The dashboard helps reviewers assign costs and investigate unusual charges.</p>
 <div class="tech">PostgreSQL · dbt · Isolation Forest · MCP</div>
-<a class="view" href="https://github.com/fepaziani/finops-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></article>
+<div class="actions"><a class="demo" href="/demos/finops.html" aria-label="Open cloud cost analysis demo">Open interactive demo</a><a class="preview" href="https://github.com/fepaziani/finops-intelligence/blob/main/docs/dashboard.png">Dashboard preview</a></div></div></article>
 <article class="study">
 <div class="label">03 &nbsp; / &nbsp; Pricing</div>
 <div><h3><a href="https://github.com/fepaziani/geospatial-pricing-intelligence">Geospatial Pricing Intelligence</a></h3>
 <p class="question">Does location improve a home valuation?</p><p>Location reduced mean absolute error by <b>R$54,826</b> on later São Paulo sales declarations but increased it by R$16,996 in unseen districts. I kept individual sale estimates disabled.</p>
 <div class="tech">Python · Spatial validation · Streamlit</div>
-<a class="view" href="https://github.com/fepaziani/geospatial-pricing-intelligence/blob/main/docs/tour/airbnb.png">Airbnb dashboard preview</a></div></article>
+<div class="actions"><a class="demo" href="/demos/pricing.html" aria-label="Open São Paulo price explorer demo">Open interactive demo</a><a class="preview" href="https://github.com/fepaziani/geospatial-pricing-intelligence/blob/main/docs/tour/airbnb.png">Airbnb dashboard preview</a></div></div></article>
 </section>
 <h2 class="sec" id="intro"><span class="n">1</span>How I got into data</h2>
 <p>I came to data through economics, not computer science. When I joined the Disputes &amp; Investigations practice at Alvarez &amp; Marsal I did not know Python. I asked the strongest analysts on the data team what to study, completed about 200 hours of coursework in two months, and was staffed on a data project shortly after. Since then most of my work has sat where a business question meets data nobody has cleaned yet.</p>
